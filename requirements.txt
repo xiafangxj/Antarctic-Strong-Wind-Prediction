@@ -1,0 +1,17 @@
+# Core dependencies (versions verified in the project virtual environment)
+pandas==2.3.3
+numpy==2.0.2
+scipy==1.13.1
+scikit-learn==1.6.1
+xgboost==2.1.4
+lightgbm==4.6.0
+shap==0.49.1
+matplotlib==3.9.4
+seaborn==0.13.2
+openpyxl==3.1.5
+joblib==1.5.3
+
+# Optional: only required by the LSTM branch in model_training.py
+# The pipeline skips LSTM automatically if TensorFlow is not installed.
+tensorflow==2.20.0
+h5py==3.14.0

@@ -1,6 +1,38 @@
 # Antarctic Strong-Wind Prediction
 
+## Project Overview
+
+This repository provides the source code and documentation for the study of Antarctic strong-wind event prediction and cross-station transferability using machine learning.
+
+The study focuses on Zhongshan Station and Great Wall Station.
+
+Key components include:
+
+- Meteorological data preprocessing and quality control
+- Time-window sample construction
+- Machine learning model training and evaluation
+- Cross-station transfer validation
+- Persistence baseline comparison
+- SHAP-based model interpretability
+
+**Strong-wind threshold:** 15.0 m/s
+
+**Prediction horizon:** One observation interval (6 hours)
+
+## Data Availability
+
+The repository provides data descriptions and information on data sources. The original meteorological observation datasets are not included in this repository. Please refer to the data documentation for information on data access.
+
+## Code and Documentation
+
+The source code, software dependencies, documentation, and research results are provided in this repository. Please refer to the corresponding files for environment setup and instructions on reproducing the analysis.
+
+---
+
+## 项目简介
+
 基于中山站、长城站地面气象观测资料的南极强风二分类预测项目。项目复现论文中的数据质控、滑窗样本构建、时序基准训练、跨站点迁移验证与 SHAP 可解释性分析全流程。
+
 
 ## 1. 研究介绍
 

@@ -227,3 +227,33 @@ python src/shap_analysis.py
 ## 5. 数据获取方式
 
 原始观测 Excel 随仓库置于 `data/raw/`；若需重新获取，来源为中国南极考察站地面气象观测记录（中山站 1989–2022、长城站 1985–2022）。字段口径见 `data/DATA_DESCRIPTION.md`。
+
+
+## Quick Test
+
+A quick test script is provided to verify the basic functionality of the project without requiring the original meteorological datasets.
+
+### Requirements
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the test
+
+From the repository root directory, execute:
+
+```bash
+python quick_test.py
+```
+
+The test checks the project configuration, sliding-window sample construction, strong-wind label generation, decision threshold selection, and evaluation metrics.
+
+If all checks pass, the script prints:
+
+```text
+All quick tests passed successfully.
+```
+

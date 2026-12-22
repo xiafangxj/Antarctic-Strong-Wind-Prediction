@@ -1,0 +1,63 @@
+# =============================================================================
+# Antarctic Strong-Wind Prediction - Python dependencies
+# Companion code for: "Temporal Prediction and Cross-Station Transferability of
+# Antarctic Strong-Wind Events Using Machine Learning" (Computers and Geosciences)
+# =============================================================================
+#
+# Tested interpreter
+#   CPython 3.9.10 (64-bit, Windows 11), pip 26.0.1 - the project environment of
+#   this repository: the archived figures were re-run with it and
+#   "python examples/quick_test.py" passes 5/5 here.
+#   Verified again on 2026-12-20: this file installed into an empty virtual
+#   environment, then the same quick test -> 5 passed, 0 failed.
+# Supported interpreters
+#   CPython 3.9 - 3.12. The pinned versions below publish binary wheels for all
+#   four versions, so no compiler is needed. Python 3.13 is NOT supported by
+#   numpy 2.0.2 and must not be used.
+#
+# Installation (from the repository root)
+#   python -m venv .venv
+#   .venv\Scripts\activate            # Windows
+#   source .venv/bin/activate         # macOS / Linux
+#   python -m pip install --upgrade pip
+#   python -m pip install -r requirements.txt
+#
+# Verification
+#   python examples/quick_test.py     # expected: "5 passed, 0 failed", exit code 0
+#
+# All pins below were resolved together in one environment (no conflicts).
+# =============================================================================
+
+# --- 1. Direct imports of the code (src/, examples/) -------------------------
+numpy==2.0.2            # arrays, sliding windows           (all modules)
+pandas==2.3.3           # tables, CSV/Excel I/O             (all modules)
+openpyxl==3.1.5         # engine behind pandas.read_excel   (preprocessing.py)
+scikit-learn==1.6.1     # pipelines, metrics, LR/RF/ET      (model_training, ensemble, quick_test)
+xgboost==2.1.4          # XGBoost member model              (model_training, quick_test)
+lightgbm==4.6.0         # LightGBM member + SHAP model      (model_training, shap_analysis, figures)
+shap==0.49.1            # TreeExplainer, ranking, beeswarm  (shap_analysis, figures, quick_test)
+matplotlib==3.9.4       # every figure                      (figures/, shap_analysis)
+
+# --- 2. Pinned transitive dependencies (numeric stack of the archived run) ----
+# Not imported by name, but the results were produced with exactly these
+# versions; leaving them free can change last-digit metric values.
+scipy==1.13.1           # required by scikit-learn / shap
+joblib==1.5.3           # required by scikit-learn
+threadpoolctl==3.6.0    # required by scikit-learn
+numba==0.60.0           # required by shap (>=0.54, <0.61)
+llvmlite==0.43.0        # required by numba (<0.44)
+tqdm==4.67.3            # required by shap / lightgbm
+pillow==11.3.0          # required by matplotlib
+
+# --- 3. Optional: LSTM branch only (manuscript Section 2.4) ------------------
+# Commented out on purpose: the LSTM is one of six benchmark members and the
+# pipeline skips it automatically when TensorFlow is absent, so the default
+# install stays at ~570 MB of site-packages instead of ~2.5 GB, and the quick
+# test still passes. Install it only if you want to reproduce the LSTM rows:
+#
+#   python -m pip install tensorflow==2.20.0
+#
+# tensorflow also pulls h5py, keras, protobuf and tensorboard automatically;
+# no separate pin is needed. Windows / Linux / macOS wheels exist for all
+# supported interpreters above.
+# tensorflow==2.20.0
